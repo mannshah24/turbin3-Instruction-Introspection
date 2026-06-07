@@ -1,0 +1,20 @@
+[toolchain]
+package_manager = "yarn"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+burn_amm = "Ddx12a2jsnfEeUZ1RcgQYeDcjHtB6sToDwTEuht5tNPU"
+dice_bet = "zDsUsZNjEPWHCFnvEN7QLp935cdRG5PqdtZnBQtdvnx"
+
+[registry]
+url = "https://api.apr.dev"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
+
+[scripts]
+test = "yarn run ts-mocha -p ./tsconfig.json -t 1000000 \"tests/**/*.ts\""

@@ -1,0 +1,29 @@
+[package]
+name = "dice-bet"
+version = "0.1.0"
+authors = ["Mann Shah"]
+description = "On-chain probabilistic settlement engine with custom struct introspection — by Mann Shah"
+edition = "2021"
+
+[lib]
+crate-type = ["cdylib", "lib"]
+name = "dice_bet"
+
+[features]
+default = []
+cpi = ["no-entrypoint"]
+no-entrypoint = []
+no-idl = []
+no-log-ix-name = []
+idl-build = ["anchor-lang/idl-build"]
+anchor-debug = []
+custom-heap = []
+custom-panic = []
+
+
+[dependencies]
+anchor-lang = "0.32.1"
+
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }
